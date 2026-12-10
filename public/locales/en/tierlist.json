@@ -42,6 +42,13 @@
         "modalitieLoader": "Loading players",
         "ctaLoader": "Loading...",
         "notFoundPlayersByModalitie": "There are no players at this level yet.",
-        "totalUsers": "There are {{ usersNumber }} users in total"
+        "totalUsers": "There are {{ usersNumber }} users in total",
+        "errorTitle": "We couldn't load the tier list",
+        "errorDescription": "It may be a temporary issue. Try again in a few seconds.",
+        "retry": "Try again",
+        "emptyOverall": "There are no players in the tier list yet",
+        "emptyOverallDescription": "Once the first tests are recorded, the ranking will show up here.",
+        "emptyModalitie": "There are no players in this mode yet",
+        "emptyModalitieDescription": "Try another mode or come back later."
     }
 }

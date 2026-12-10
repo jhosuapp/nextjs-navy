@@ -2,6 +2,9 @@ import type { NextApiRequest, NextApiResponse } from "next"
 import { prisma } from "@/config/lib/prisma"
 import { visibleTiersSql } from "@/config/lib/adminOverrides"
 import { withRateLimit } from "@/config/lib/rateLimit"
+import { setDataSource, withDbFallback } from "@/config/lib/dbFallback"
+import { getDummyByModalitiePage, getDummyByModalitieSummary } from "@/shared/fallback/tierlist.dummy"
+import type { TierKey } from "@/features/tierlist/interfaces"
 
 type TierItem = {
     nick: string
@@ -30,7 +33,28 @@ async function handler(
     const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1
     const limit = Number.isFinite(rawLimit) && rawLimit >= 1 ? Math.min(Math.floor(rawLimit), 100) : 8
     const offset = (page - 1) * limit
-    
+
+    const { data, isFallback } = await withDbFallback(
+        "api/tierlist/filter-by-modalitie",
+        () => readByModalitie(gameFilter, tierFilter, page, limit, offset),
+        () =>
+            gameFilter && tierFilter
+                ? getDummyByModalitiePage(gameFilter, tierFilter as TierKey, page, limit)
+                : getDummyByModalitieSummary()
+    )
+    setDataSource(res, isFallback)
+    return res.status(200).json(data)
+}
+
+type ByModalitieBody = Record<string, unknown>
+
+async function readByModalitie(
+    gameFilter: string | null,
+    tierFilter: string | null,
+    page: number,
+    limit: number,
+    offset: number
+): Promise<ByModalitieBody> {
     // 🚀 Límite para vista general (sin filtros)
     const overviewLimit = 8
 
@@ -107,7 +131,7 @@ async function handler(
             }
         })
 
-        return res.status(200).json({
+        return ({
             game: gameFilter,
             tier: tierFilter,
             page,
@@ -248,7 +272,7 @@ async function handler(
         }
     }
 
-    return res.status(200).json({
+    return ({
         data: Object.values(gamesMap),
     })
 }

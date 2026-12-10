@@ -35,5 +35,9 @@
         "player": "{{nick}}'s song on Spotify",
         "fallback": "Your browser didn't allow playback here: press play in Spotify.",
         "dismiss": "Close"
+    },
+    "empty": {
+        "title": "No staff members to show",
+        "description": "Please try again in a few minutes."
     }
 }

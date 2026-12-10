@@ -33,6 +33,15 @@ const useModalUser = () => {
         }
     },[user.data]);
 
+    // Si la petición falla, el modal no se pinta (no hay datos): se avisa y se
+    // cierra para que no quede abierto e invisible.
+    useEffect(()=>{
+        if(user.isError){
+            toast.error(t('modal.loadError'));
+            setShowModal(false);
+        }
+    },[user.isError, setShowModal, t]);
+
     return {
         setShowModal,
         username,

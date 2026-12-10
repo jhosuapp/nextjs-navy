@@ -13,13 +13,15 @@ const ToastContainer = dynamic(() => import('react-toastify').then(mod => mod.To
 
 type Props = {
     resume: TierlistResumeResponse;
+    isFallback: boolean;
 }
 
-const HomePage = ({ resume }: Props) => {
+const HomePage = ({ resume, isFallback }: Props) => {
     const { t } = useTranslation("common");
 
     return (
         <Layout
+            isFallback={ isFallback }
             title={t('seo.homeMetaTitle')}
             description={t('seo.homeMetaDescription')}
             textPage={t('nav.tierlist')}
@@ -36,11 +38,12 @@ const HomePage = ({ resume }: Props) => {
 export default HomePage;
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-    const { data: resume, revalidate } = await fetchResumeData();
+    const { data: resume, revalidate, isFallback } = await fetchResumeData();
 
     return {
         props: {
             resume,
+            isFallback,
             ...(await serverSideTranslations(locale ?? 'es', ['common', 'home'])),
         },
         revalidate,

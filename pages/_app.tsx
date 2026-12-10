@@ -7,6 +7,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { useLoaderStore } from '@/shared/stores/loader.store';
 import { useLenisStore } from '@/shared/stores/lenis.store';
 import type { NextPageWithLayout } from '@/shared/interfaces/page.interface';
+import { MaintenanceModal } from '@/shared/components/maintenance-modal/MaintenanceModal';
 
 import './globals.css';
 
@@ -54,9 +55,13 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
           {Component.getLayout ? (
               Component.getLayout(<Component {...pageProps} />)
           ) : (
-              <AnimatePresence mode='wait'>
-                  <Component key={router.route} {...pageProps} />
-              </AnimatePresence>
+              <>
+                  <AnimatePresence mode='wait'>
+                      <Component key={router.route} {...pageProps} />
+                  </AnimatePresence>
+                  {/* Fuera de la transición de páginas: el aviso no se desmonta al navegar. */}
+                  <MaintenanceModal />
+              </>
           )}
           <SpeedInsights />
       </QueryClientProvider>

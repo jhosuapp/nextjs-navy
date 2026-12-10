@@ -10,13 +10,15 @@ import { GetStaticPropsContext } from "next";
 
 type Props = {
     staff: GroupedStaffResponse;
+    isFallback: boolean;
 }
 
-const StaffPage = ({ staff }: Props) => {
+const StaffPage = ({ staff, isFallback }: Props) => {
     const { t } = useTranslation("common");
 
     return (
         <Layout
+            isFallback={ isFallback }
             title={t('seo.staffMetaTitle')}
             description={t('seo.staffMetaDescription')}
             textPage={t('nav.bans')}
@@ -33,11 +35,12 @@ const StaffPage = ({ staff }: Props) => {
 export default StaffPage;
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-    const { data: staff, revalidate } = await fetchStaffData();
+    const { data: staff, revalidate, isFallback } = await fetchStaffData();
 
     return {
         props: {
             staff,
+            isFallback,
             ...(await serverSideTranslations(locale ?? 'es', ['common', 'staff'])),
         },
         revalidate,

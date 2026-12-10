@@ -51,7 +51,8 @@
         "points": "Pontos",
         "region": "Região",
         "searching": "Buscando usuário...",
-        "error": "Erro, o jogador não foi encontrado"
+        "error": "Erro, o jogador não foi encontrado",
+        "loadError": "Não conseguimos carregar o perfil do jogador. Tente novamente."
     },
     "switchs": {
         "lightMode": "Modo claro",
@@ -103,5 +104,18 @@
         "errors": {
             "emptyField": "O campo não pode ficar vazio."
         }
+    },
+    "sampleData": {
+        "label": "Dados de exemplo",
+        "tooltip": "O banco de dados não está disponível no momento: o que você vê são dados de exemplo, não resultados reais."
+    },
+    "maintenance": {
+        "eyebrow": "Manutenção",
+        "title": "Estamos trabalhando em melhorias",
+        "description": "Estamos criando um novo servidor para a Navy e voltaremos muito em breve.",
+        "note": "Enquanto isso, você pode explorar a página: os rankings, a staff e as punições que você verá são dados de exemplo.",
+        "cta": "Explorar página",
+        "discord": "Novidades no Discord",
+        "close": "Fechar aviso"
     }
 }

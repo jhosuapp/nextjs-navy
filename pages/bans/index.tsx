@@ -10,13 +10,15 @@ import { GetStaticPropsContext } from "next";
 
 type Props = {
     bans: BansResponse;
+    isFallback: boolean;
 }
 
-const BansPage = ({ bans }: Props) => {
+const BansPage = ({ bans, isFallback }: Props) => {
     const { t } = useTranslation("common");
 
     return (
         <Layout
+            isFallback={ isFallback }
             title={t('seo.bansMetaTitle')}
             description={t('seo.bansMetaDescription')}
             textPage={ t('nav.topTesters') }
@@ -33,11 +35,12 @@ const BansPage = ({ bans }: Props) => {
 export default BansPage;
 
 export async function getStaticProps({ locale }: GetStaticPropsContext) {
-    const { data: bans, revalidate } = await fetchBansData();
+    const { data: bans, revalidate, isFallback } = await fetchBansData();
 
     return {
         props: {
             bans,
+            isFallback,
             ...(await serverSideTranslations(locale ?? 'es', ['common', 'bans'])),
         },
         revalidate,

@@ -3,6 +3,8 @@ import { prisma } from "@/config/lib/prisma"
 import { visibleTiersSql } from "@/config/lib/adminOverrides"
 import { Prisma } from "@prisma/client"
 import { withRateLimit } from "@/config/lib/rateLimit"
+import { setDataSource, withDbFallback } from "@/config/lib/dbFallback"
+import { getDummyOverall, getDummyUser } from "@/shared/fallback/tierlist.dummy"
 
 const TIER_POINTS: Record<string, number> = {
   H1: 70,
@@ -47,6 +49,23 @@ async function handler(
       ? req.query.nick.trim().toLowerCase()
       : null
 
+  const { data, isFallback } = await withDbFallback(
+    "api/tierlist/overall-upd",
+    () => readOverall(page, limit, offset, searchNick),
+    () => (searchNick ? getDummyUser(searchNick) : getDummyOverall(page))
+  )
+  setDataSource(res, isFallback)
+  return res.status(200).json(data)
+}
+
+type OverallBody = Record<string, unknown>
+
+async function readOverall(
+  page: number,
+  limit: number,
+  offset: number,
+  searchNick: string | null
+): Promise<OverallBody> {
   // 🔍 BÚSQUEDA EXACTA
   if (searchNick) {
     // Obtener el UUID o crear identificador basado en nick
@@ -66,7 +85,7 @@ async function handler(
     `
 
     if (!userIdData) {
-      return res.status(200).json({ data: null })
+      return ({ data: null })
     }
 
     const userId = userIdData.user_id
@@ -172,7 +191,7 @@ async function handler(
          OR (points = ${totalPoints} AND latest_date = ${userLatestDate} AND nick < ${userIdData.latest_nick})
     `
 
-    return res.status(200).json({
+    return ({
       data: {
         nick: userIdData.latest_nick,
         region: userIdData.latest_region,
@@ -327,7 +346,7 @@ async function handler(
 
   const total = Number(totalData.total)
 
-  return res.status(200).json({
+  return ({
     page,
     limit,
     total,

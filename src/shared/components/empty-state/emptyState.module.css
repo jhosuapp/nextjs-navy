@@ -1,0 +1,27 @@
+.emptyState {
+    @apply flex flex-col items-center gap-2 w-full py-14 px-6 text-center border-2 border-dashed border-purple-300 border-opacity-30 rounded-md;
+}
+
+.emptyState__error {
+    @apply border-red-400 border-opacity-40;
+}
+
+.emptyState__icon {
+    @apply w-10 h-10 mb-1 stroke-purple-300 opacity-60;
+}
+
+.emptyState__error .emptyState__icon {
+    @apply stroke-red-300;
+}
+
+.emptyState__title {
+    @apply text-lg font-medium text-white;
+}
+
+.emptyState__description {
+    @apply max-w-md text-purple-300 text-opacity-60;
+}
+
+.emptyState__action {
+    @apply mt-4;
+}

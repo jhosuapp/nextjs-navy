@@ -21,5 +21,9 @@
         "users": "Usuários",
         "resultsFound": "Encontramos {{count}} resultados para a busca \"{{value}}\"",
         "resultsNotFound": "Não encontramos resultados"
+    },
+    "empty": {
+        "title": "Não há punições ativas",
+        "description": "No momento nenhum jogador está punido."
     }
 }

@@ -21,5 +21,9 @@
         "users": "Usuarios",
         "resultsFound": "Hemos encotrado {{count}} resultados para la búsqueda \"{{value}}\"",
         "resultsNotFound": "No hemos econtrado resultados"
+    },
+    "empty": {
+        "title": "No hay sanciones activas",
+        "description": "Ahora mismo no hay ningún jugador sancionado."
     }
 }

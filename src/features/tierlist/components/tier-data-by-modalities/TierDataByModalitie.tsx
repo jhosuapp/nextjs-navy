@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { LoaderSecondary } from "@/shared/components/loader/LoaderSecondary";
+import { EmptyState } from "@/shared/components/empty-state/EmptyState";
 import { SwiperWrapper } from "@/shared/components/swiper-wrapper/SwiperWrapper";
 import { useTierlistByModalitie } from '../../hooks/useTierlistByModalitieQuery';
 import { useModalitieStore } from '@/shared/stores/modalities.store';
@@ -11,7 +12,7 @@ type Props = {
     t: ITranslations;
 }
 
-const TierDataByModalitie = ({ t }:Props):JSX.Element | null => {
+const TierDataByModalitie = ({ t }:Props):JSX.Element => {
     const currentModalitie = useModalitieStore(state => state.currentModalitie);
     const tierlistByModalitie = useTierlistByModalitie();
 
@@ -23,8 +24,21 @@ const TierDataByModalitie = ({ t }:Props):JSX.Element | null => {
     const filterByModalitie = response?.data;
     const data = filterByModalitie?.find(item => item.game === currentModalitie)
 
-    if(!data){
-        return null
+    if (tierlistByModalitie.isError) {
+        return (
+            <EmptyState
+                variant="error"
+                title={ t('feedback.errorTitle') }
+                description={ t('feedback.errorDescription') }
+                actionText={ t('feedback.retry') }
+                onAction={ () => tierlistByModalitie.refetch() }
+                isActionLoading={ tierlistByModalitie.isRefetching }
+            />
+        );
+    }
+
+    if (!data || data.total_users === 0) {
+        return <EmptyState title={ t('feedback.emptyModalitie') } description={ t('feedback.emptyModalitieDescription') } />;
     }
 
     return (

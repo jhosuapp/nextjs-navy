@@ -21,5 +21,9 @@
         "users": "Users",
         "resultsFound": "We found {{count}} results for the search \"{{value}}\"",
         "resultsNotFound": "We did not find results"
+    },
+    "empty": {
+        "title": "No active bans",
+        "description": "No player is currently banned."
     }
 }
