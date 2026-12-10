@@ -3,6 +3,10 @@
 }
   
 .carousel__track {
-    @apply flex gap-4;
-    will-change: transform;
+    @apply flex gap-4 will-change-transform;
+}
+
+/* `touch-action` lo pone framer-motion (pan-y): en móvil el scroll vertical sigue funcionando. */
+.carousel__draggable {
+    @apply w-max cursor-grab select-none active:cursor-grabbing;
 }
