@@ -14,7 +14,8 @@ const TierlistPage = () => {
 
     return (
         <Layout 
-            title={t('seo.tierlistMetaTitle')}
+            title={t('seo.tierlistMetaTitle')} 
+            heading={ t('seo.tierlistH1') }
             description={t('seo.tierlistMetaDescription')}
             textPage={t('nav.staff')}
             linkPage={ paths.staff }

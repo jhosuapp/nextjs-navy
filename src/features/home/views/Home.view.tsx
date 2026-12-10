@@ -5,6 +5,7 @@ import { SampleDataBadge } from "@/shared/components/sample-data-badge/SampleDat
 import { Hero } from "../components/hero/Hero";
 import { Results } from "../components/results/Results";
 import { TotalTests } from "../components/totalt-tests/TotalTests";
+import { Faq } from "../components/faq/Faq";
 import { FlowersFirstScreen } from "../components/parallax/Parallax";
 import { useHomeController, useVimeoModal } from '../hooks';
 import { TierlistResumeResponse } from "../interfaces";
@@ -22,7 +23,7 @@ type Props = {
 
 const HomeView = ({ resume: initialResume }: Props): JSX.Element => {
     const vimeo = useVimeoModal();
-    const { t, resume } = useHomeController({ initialResume });
+    const { t, resume, faqs } = useHomeController({ initialResume });
 
     return (
         <>
@@ -47,8 +48,8 @@ const HomeView = ({ resume: initialResume }: Props): JSX.Element => {
                     t={ t }
                 />
             </Container>
-            <Container className="!mt-32 lg:!mt-52">
-                <p></p>
+            <Container className="!mt-32 lg:!mt-52" id="faq">
+                <Faq faqs={ faqs } t={ t } />
             </Container>
             <VideoModal
                 vimeo={ vimeo }

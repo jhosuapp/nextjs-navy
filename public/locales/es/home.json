@@ -24,5 +24,44 @@
     "feedback": {
         "latestHighLoader": "Cargando resultados altos",
         "latestLowLoader": "Cargando resultados bajos"
+    },
+    "faq": {
+        "eyebrow": "FAQ",
+        "title": "Preguntas frecuentes",
+        "subtitle": "Todo lo que necesitas saber sobre los tier tests de Navy.",
+        "items": [
+            {
+                "question": "¿Qué es Navy?",
+                "answer": "Navy es una comunidad de Discord de Minecraft PvP que evalúa el nivel de los jugadores mediante tier tests en cuatro modalidades: Sword, Netherite, Crystal y Diamond. Participan cuentas premium y no premium. No es un servidor de juego ni ofrece servicios de pago."
+            },
+            {
+                "question": "¿Cómo consigo un tier en la tier list?",
+                "answer": "Únete al Discord de Navy y solicita un test en la modalidad que quieras. Un tester oficial se enfrenta a ti y te asigna un tier del 1 al 5, en variante alta (H) o baja (L). El resultado se publica en la tier list de navytiers.com."
+            },
+            {
+                "question": "¿Qué significan HT1, LT1… hasta LT5?",
+                "answer": "El número es el tier (1 es el más alto y 5 el más bajo) y la letra indica si quedaste en la parte alta (H, high) o baja (L, low) de ese tier. HT1 es el mejor resultado posible y LT5 el más bajo."
+            },
+            {
+                "question": "¿Cómo se calculan los puntos?",
+                "answer": "Cada tier da puntos: HT1 70, LT1 50, HT2 40, LT2 30, HT3 20, LT3 10, HT4 7, LT4 5, HT5 2 y LT5 1. Tu puntaje global suma el tier más reciente de cada modalidad, y ese total ordena el ranking general."
+            },
+            {
+                "question": "¿Qué rangos existen?",
+                "answer": "Según tus puntos totales: Novato (0–9), Aprendiz (10–24), Veterano (25–49), Experto (50–99), Maestro (100–139) y Leyenda (140 o más)."
+            },
+            {
+                "question": "¿Puedo hacer tests sin cuenta premium?",
+                "answer": "Sí. Navy evalúa tanto cuentas premium como no premium. Si tienes cuenta premium y cambiaste de nick, puedes actualizarlo desde el asistente de la web con el UUID de tu cuenta de NameMC."
+            },
+            {
+                "question": "¿Cómo entro al staff o me hago tester?",
+                "answer": "Completa el formulario de la sección Postulaciones de la web, como Helper o como Tester. El staff revisa cada solicitud y te contacta por Discord si eres seleccionado."
+            },
+            {
+                "question": "¿Por qué aparece un jugador en la lista de baneos?",
+                "answer": "La página de baneos muestra las sanciones aplicadas por trampas o mala conducta en los tests, con su motivo, duración y fecha de expiración. Las sanciones permanentes no caducan."
+            }
+        ]
     }
 }

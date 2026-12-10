@@ -20,6 +20,7 @@ const StaffPage = ({ staff, isFallback }: Props) => {
         <Layout
             isFallback={ isFallback }
             title={t('seo.staffMetaTitle')}
+            heading={ t('seo.staffH1') }
             description={t('seo.staffMetaDescription')}
             textPage={t('nav.bans')}
             linkPage={ paths.bans }

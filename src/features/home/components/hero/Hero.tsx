@@ -48,7 +48,7 @@ const Hero = ({ t, handleOpenVideoModal }:Props):JSX.Element => {
                         onClick={ handleOpenVideoModal }
                         {...fadeUpMotion(0.58, 0.09)}
                     >
-                        <Image src={ iconPlay } alt="Play blotcraft" />
+                        <Image src={ iconPlay } alt="Play Navy reel" />
                     </motion.button>
                     <HeroText
                         text="REEL"
