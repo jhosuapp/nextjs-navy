@@ -18,7 +18,7 @@ const Results = ({ hTests, lTests, t }:Props):JSX.Element => {
             <WrapperCarousel reverse>
                 <p className='text-purple-300 text-opacity-50 font-medium text-2xl lg:text-5xl text-nowrap'>{t('results.latestHigh')}</p>
             </WrapperCarousel>
-            <WrapperCarousel>
+            <WrapperCarousel isDraggable>
                 {hTests?.map((data) => (
                     <CardResults
                         nick={ data.nick }
@@ -33,7 +33,7 @@ const Results = ({ hTests, lTests, t }:Props):JSX.Element => {
             <WrapperCarousel>
                 <p className='text-purple-300 text-opacity-50 font-medium text-2xl lg:text-5xl text-nowrap'>{t('results.latestLow')}</p>
             </WrapperCarousel>
-            <WrapperCarousel reverse>
+            <WrapperCarousel reverse isDraggable>
                 {lTests?.map((data, index) => (
                     <CardResults
                         nick={ data.nick }
