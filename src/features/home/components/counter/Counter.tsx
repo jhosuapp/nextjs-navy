@@ -2,8 +2,13 @@ import type { JSX } from "react";
 import { useState, useEffect, useRef } from 'react';
 import { motion, useInView, useSpring, useTransform, useScroll } from 'framer-motion';
 import { ChipModalities, PropsChipModalities } from '@/shared/components/chip-modalities/ChipModalities';
+import { useMediaQuery } from '@/shared/hooks/useMediaquery';
 
 import styles from './counter.module.css';
+
+/** Píxeles que sube cada escalón del parallax: en móvil las cajas van en columna y basta un movimiento suave. */
+const PARALLAX_STEP_DESKTOP = 140;
+const PARALLAX_STEP_MOBILE = 40;
 
 type Props = {
     value: number;
@@ -22,7 +27,10 @@ const AnimatedCounter = ({ value, label, suffix = '', index, modalitie, modaliti
         offset: ["start end", "end start"]
     });
     
-    const y = useTransform(scrollYProgress, [0, 1], [0, -100 * (index + 1)]);
+    const isDesk = useMediaQuery({ breakpoint: 1024 });
+    // Parallax en escalera: cada caja sube a distinta velocidad (en desktop, hasta 350px la primera).
+    const step = isDesk ? PARALLAX_STEP_DESKTOP : PARALLAX_STEP_MOBILE;
+    const y = useTransform(scrollYProgress, [0, 1], [0, -step * (index + 1)]);
     const motionValue = useSpring(0, {
         damping: 30,
         stiffness: 100

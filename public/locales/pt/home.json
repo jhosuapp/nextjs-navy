@@ -26,9 +26,7 @@
         "latestLowLoader": "Carregando resultados baixos"
     },
     "faq": {
-        "eyebrow": "FAQ",
         "title": "Perguntas frequentes",
-        "subtitle": "Tudo o que você precisa saber sobre os tier tests da Navy.",
         "items": [
             {
                 "question": "O que é a Navy?",
