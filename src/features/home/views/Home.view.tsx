@@ -40,13 +40,13 @@ const HomeView = ({ resume: initialResume }: Props): JSX.Element => {
                     t={ t }
                 />
             </Container>
-            <Container className="!mt-32 lg:!mt-52">
+            <Container className="!mt-40 lg:!mt-64">
                 <TotalTests
                     totalTests={ resume.total_tests }
                     t={ t }
                 />
             </Container>
-            <Container className="!mt-32 lg:!mt-52" id="faq">
+            <Container className="!mt-8 lg:!mt-0" id="faq" isLast>
                 <Faq faqs={ faqs } t={ t } />
             </Container>
             <VideoModal

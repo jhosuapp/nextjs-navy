@@ -1,45 +1,51 @@
-import { memo, type JSX } from "react";
+import { memo, useRef, type JSX } from "react";
 import { motion } from "framer-motion";
 import type { ITranslations } from "@/shared/interfaces/globals";
-import type { FaqItem } from "@/shared/seo/jsonLd";
-import { fadeUpMotion } from "@/shared/motion/fadeUp.motion";
+import type { FaqItem as FaqItemData } from "@/shared/seo/jsonLd";
+import { useFaqItemParallax } from "../../hooks/useFaqItemParallax";
+import { useFaqTitleParallax } from "../../hooks/useFaqTitleParallax";
+import { FaqItem } from "./FaqItem";
+import { FaqTitle } from "./FaqTitle";
 
 import styles from "./faq.module.css";
 
 type Props = {
-    faqs: FaqItem[];
+    faqs: FaqItemData[];
     t: ITranslations;
 };
 
 /**
  * Preguntas frecuentes del home. `<details>` nativo: accesible por teclado,
  * funciona sin JS y las respuestas están en el HTML para los buscadores.
+ * El título ocupa todo el ancho y entra letra a letra; título y preguntas se
+ * mueven con el scroll: el título baja (como mucho hasta el 50% de la primera
+ * pregunta) y las preguntas suben por encima.
  */
 const Faq = memo(({ faqs, t }: Props): JSX.Element | null => {
+    const headerRef = useRef<HTMLElement>(null);
+    const firstItemRef = useRef<HTMLDivElement>(null);
+    // Misma posición que calcula la primera pregunta: el título la usa como tope.
+    const firstItemY = useFaqItemParallax(firstItemRef, 0, faqs.length);
+    const headerY = useFaqTitleParallax(headerRef, firstItemRef, firstItemY);
+
     if (!faqs.length) return null;
 
     return (
         <section className={ styles.faq } aria-labelledby="faq-title">
-            <header className={ styles.faq__header }>
-                <p className={ styles.faq__eyebrow }>{ t("faq.eyebrow") }</p>
-                <h2 id="faq-title" className={ styles.faq__title }>{ t("faq.title") }</h2>
-                <p className={ styles.faq__subtitle }>{ t("faq.subtitle") }</p>
-            </header>
+            <motion.header ref={ headerRef } className={ styles.faq__header } style={{ y: headerY }}>
+                <FaqTitle id="faq-title" text={ t("faq.title") } />
+            </motion.header>
 
             <div className={ styles.faq__list }>
                 {faqs.map((faq, index) => (
-                    <motion.details
+                    <FaqItem
                         key={ faq.question }
-                        className={ styles.faq__item }
-                        open={ index === 0 }
-                        {...fadeUpMotion(0.1 + index * 0.05, 0)}
-                    >
-                        <summary className={ styles.faq__question }>
-                            <h3>{ faq.question }</h3>
-                            <span className={ styles.faq__icon } aria-hidden="true" />
-                        </summary>
-                        <p className={ styles.faq__answer }>{ faq.answer }</p>
-                    </motion.details>
+                        faq={ faq }
+                        defaultOpen={ index === 0 }
+                        index={ index }
+                        total={ faqs.length }
+                        wrapperRef={ index === 0 ? firstItemRef : undefined }
+                    />
                 ))}
             </div>
         </section>
