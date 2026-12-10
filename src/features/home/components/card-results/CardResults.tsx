@@ -34,7 +34,7 @@ const CardResults = ({ nick, modalitie, modalitieImage, tier }:Props):JSX.Elemen
                 <CrownIcon />
             </div>
             <div className={ styles.cardResults__content }>
-                <img loading='lazy' className={ styles.cardResults__skin } src={ `https://render.crafty.gg/3d/full/${nick}` } alt={ nick } />
+                <img loading='lazy' draggable={ false } className={ styles.cardResults__skin } src={ `https://render.crafty.gg/3d/full/${nick}` } alt={ nick } />
                 <motion.span
                     className={ styles.cardResults__player }
                     animate={{

@@ -1,0 +1,28 @@
+/* Riel corto centrado en el borde derecho, como en Humanika. */
+.customScrollbar {
+    @apply fixed right-2 top-[45%] bottom-[45%] z-[9997] w-1.5 rounded-full pointer-events-none bg-purple-300 bg-opacity-15 transition-[width,background-color] duration-200 ease-out;
+}
+
+/* Solo se puede agarrar cuando hay algo que desplazar. La zona de agarre es
+   más ancha que la barra visible: 6 px son difíciles de atinar. */
+.customScrollbar__interactive {
+    @apply pointer-events-auto cursor-pointer before:content-[''] before:absolute before:-inset-x-2 before:-inset-y-1.5;
+}
+
+.customScrollbar__active {
+    @apply w-2.5 bg-opacity-25;
+}
+
+.customScrollbar__thumb {
+    @apply absolute top-0 left-0 w-full rounded-full bg-purple-300 cursor-grab touch-none [will-change:transform,height,opacity];
+}
+
+.customScrollbar__dragging {
+    @apply cursor-grabbing bg-purple-200;
+}
+
+@media (pointer: coarse) {
+    .customScrollbar {
+        @apply hidden;
+    }
+}

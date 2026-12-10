@@ -18,28 +18,17 @@ body {
     font-family: var(--font-roboto);
 }
 
+/* Barra de scroll nativa de la página oculta por completo: la sustituye el
+   indicador propio (`CustomScrollbar`). Los paneles internos (`.global-scroll`)
+   conservan la suya. */
+html,
+body {
+    @apply [scrollbar-width:none] [-ms-overflow-style:none];
+}
+
+html::-webkit-scrollbar,
 body::-webkit-scrollbar {
-    -webkit-appearance: none;
-}
-
-body::-webkit-scrollbar:vertical {
-    @apply w-2.5;
-}
-
-body::-webkit-scrollbar-button:increment,&::-webkit-scrollbar-button {
-    @apply hidden;
-} 
-
-body::-webkit-scrollbar-track {
-    border-radius: 10px; 
-}  
-
-body::-webkit-scrollbar:horizontal {
-    @apply h-2.5;
-}
-
-body::-webkit-scrollbar-thumb {
-    @apply bg-tertiary border-tertiary;
+    @apply hidden w-0 h-0;
 }
 
 .global-scroll::-webkit-scrollbar {

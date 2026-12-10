@@ -8,6 +8,7 @@ import { useLoaderStore } from '@/shared/stores/loader.store';
 import { useLenisStore } from '@/shared/stores/lenis.store';
 import type { NextPageWithLayout } from '@/shared/interfaces/page.interface';
 import { MaintenanceModal } from '@/shared/components/maintenance-modal/MaintenanceModal';
+import { CustomScrollbar } from '@/shared/components/custom-scrollbar/CustomScrollbar';
 
 import './globals.css';
 
@@ -63,6 +64,8 @@ function MyApp({ Component, pageProps, router }: AppPropsWithLayout) {
                   <MaintenanceModal />
               </>
           )}
+          {/* Sustituye a la barra nativa (oculta en globals.css) en todas las páginas. */}
+          <CustomScrollbar />
           <SpeedInsights />
       </QueryClientProvider>
     )
