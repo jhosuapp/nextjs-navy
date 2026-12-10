@@ -24,5 +24,44 @@
     "feedback": {
         "latestHighLoader": "Loading High Results",
         "latestLowLoader": "Loading Low Results"
+    },
+    "faq": {
+        "eyebrow": "FAQ",
+        "title": "Frequently asked questions",
+        "subtitle": "Everything you need to know about Navy tier tests.",
+        "items": [
+            {
+                "question": "What is Navy?",
+                "answer": "Navy is a Minecraft PvP Discord community that rates players through tier tests in four modes: Sword, Netherite, Crystal and Diamond. Both premium and non-premium accounts can take part. It is not a game server and offers no paid services."
+            },
+            {
+                "question": "How do I get a tier on the tier list?",
+                "answer": "Join the Navy Discord and request a test in the mode you want. An official tester fights you and assigns a tier from 1 to 5, in a high (H) or low (L) variant. The result is published on the navytiers.com tier list."
+            },
+            {
+                "question": "What do HT1, LT1… LT5 mean?",
+                "answer": "The number is the tier (1 is the highest, 5 the lowest) and the letter tells whether you landed in the high (H) or low (L) part of that tier. HT1 is the best possible result and LT5 the lowest."
+            },
+            {
+                "question": "How are points calculated?",
+                "answer": "Each tier is worth points: HT1 70, LT1 50, HT2 40, LT2 30, HT3 20, LT3 10, HT4 7, LT4 5, HT5 2 and LT5 1. Your overall score adds up your latest tier in each mode, and that total orders the overall ranking."
+            },
+            {
+                "question": "What ranks are there?",
+                "answer": "Based on your total points: Novice (0–9), Apprentice (10–24), Veteran (25–49), Expert (50–99), Master (100–139) and Legend (140 or more)."
+            },
+            {
+                "question": "Can I take tests without a premium account?",
+                "answer": "Yes. Navy rates both premium and non-premium accounts. If you have a premium account and changed your name, you can update it from the site assistant using your NameMC account UUID."
+            },
+            {
+                "question": "How do I join the staff or become a tester?",
+                "answer": "Fill out the form in the site's Applications section, as a Helper or as a Tester. The staff reviews every application and contacts you on Discord if you are selected."
+            },
+            {
+                "question": "Why does a player appear on the ban list?",
+                "answer": "The bans page lists punishments applied for cheating or misconduct during tests, with their reason, duration and expiry date. Permanent bans do not expire."
+            }
+        ]
     }
 }

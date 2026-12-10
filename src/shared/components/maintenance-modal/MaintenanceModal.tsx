@@ -7,7 +7,8 @@ import { Button } from "@/shared/components/button/Button";
 import { useDialogA11y } from "@/shared/hooks/useDialogA11y";
 import { useDataStatusStore } from "@/shared/stores/dataStatus.store";
 import { useMaintenanceStore } from "@/shared/stores/maintenance.store";
-import { DISCORD_URL, FORCE_MAINTENANCE_NOTICE } from "@/shared/constants/dataSource";
+import { FORCE_MAINTENANCE_NOTICE } from "@/shared/constants/dataSource";
+import { DISCORD_URL } from "@/shared/constants/site";
 import { fadeInMotion } from "@/shared/motion/fadeIn.motion";
 import { popInMotion } from "@/shared/motion/slideIn.motion";
 

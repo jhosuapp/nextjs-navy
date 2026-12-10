@@ -8,6 +8,7 @@ import { paths } from "@/shared/constants";
 import { useTranslation } from "next-i18next";
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { GetStaticPropsContext } from "next";
+import { useHomeFaqs } from "@/features/home/hooks/useHomeFaqs";
 
 const ToastContainer = dynamic(() => import('react-toastify').then(mod => mod.ToastContainer), { ssr: false });
 
@@ -18,11 +19,14 @@ type Props = {
 
 const HomePage = ({ resume, isFallback }: Props) => {
     const { t } = useTranslation("common");
+    const { faqLd } = useHomeFaqs();
 
     return (
         <Layout
             isFallback={ isFallback }
             title={t('seo.homeMetaTitle')}
+            heading={ t('seo.homeH1') }
+            jsonLd={ [faqLd] }
             description={t('seo.homeMetaDescription')}
             textPage={t('nav.tierlist')}
             linkPage={paths.tierlist}

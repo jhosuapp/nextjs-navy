@@ -20,6 +20,7 @@ const BansPage = ({ bans, isFallback }: Props) => {
         <Layout
             isFallback={ isFallback }
             title={t('seo.bansMetaTitle')}
+            heading={ t('seo.bansH1') }
             description={t('seo.bansMetaDescription')}
             textPage={ t('nav.topTesters') }
             linkPage={ paths.topTesters }

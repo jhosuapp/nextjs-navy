@@ -23,24 +23,30 @@
         "cta": "Volver al inicio"
     },
     "seo": {
-        "bansMetaTitle": "Tier List PvP Minecraft Navy | Rankings, Rendimiento y Baneos",
-        "bansMetaDescription": "Descubre la tier list de PvP de Minecraft Navy. Analiza el rendimiento de los jugadores, sus rankings y revisa quiénes fueron baneados por trampas en pruebas de habilidad.",
+        "bansMetaTitle": "Baneos de Navy | Sanciones activas de la tier list",
+        "bansMetaDescription": "Consulta los jugadores sancionados en Navy: motivo, duración y fecha de expiración de cada baneo, para una tier list de Minecraft PvP justa.",
         "topTestersMetaTitle": "Top Testers de Navy | Ranking mensual e histórico",
         "topTestersMetaDescription": "Descubre qué testers de Navy han realizado más pruebas este mes y en la historia. Ranking mensual, podio y estadísticas de la comunidad.",
         "staffMetaTitle": "Staff de Navy | Dueños, Admins y Desarrolladores",
-        "staffMetaDescription": "Conoce al equipo de trabajo de Navy, desde los dueños y administradores hasta los desarrolladores. Descubre quiénes están detrás del servidor y su comunidad.",
+        "staffMetaDescription": "Conoce al staff de Navy: dueños, administradores, moderadores y testers que hacen los tier tests de Minecraft PvP y cuidan de la comunidad.",
         "tierlistMetaTitle": "Tier List PvP Navy | Rankings, Puntos y Mejores Jugadores",
-        "tierlistMetaDescription": "Explora la tier list de PvP de Navy, con los mejores jugadores, el sistema de rankings y una explicación detallada de cómo se obtienen y calculan los puntos.",
-        "homeMetaTitle": "Navy | Servidor de Discord para tests de nivel en Minecraft",
-        "homeMetaDescription": "Navy es un servidor de Discord donde evaluamos el nivel de jugadores de Minecraft en distintas modalidades, tanto premium como no premium, mediante pruebas justas y estructuradas.",
+        "tierlistMetaDescription": "Ranking de PvP de Navy: mejores jugadores, tiers por modalidad y cómo se calculan los puntos, de Novato a Leyenda (140+ puntos).",
+        "homeMetaTitle": "Navy | Tier tests de Minecraft PvP en Discord",
+        "homeMetaDescription": "Comunidad de Discord que evalúa tu nivel de Minecraft PvP en Sword, Netherite, Crystal y Diamond con tests justos. Consigue tu tier, de HT1 a LT5.",
         "404MetaTitle": "404 - Página no encontrada | Navy",
         "404MetaDescription": "La página que buscas no existe o fue movida. Explora Navy o vuelve al inicio para seguir descubriendo contenido.",
-        "applicationsMetaTitle": "Postúlate a Helper en Navy | Formulario de Staff y TierList",
+        "applicationsMetaTitle": "Postúlate al Staff de Navy | Helper y Tester",
         "applicationsMetaDescription": "¿Quieres formar parte del Staff de Navy? Completa el formulario de postulación a Helper y demuestra tus conocimientos sobre moderación, hacks y la TierList.",
         "tycMetaTitle": "Términos y Condiciones | Navy",
         "tycMetaDescription": "Condiciones de uso de Navy: qué es la comunidad, conducta esperada, cómo funcionan las postulaciones a Staff y Tester y las normas de la tier list de PvP.",
         "pdpMetaTitle": "Política de Privacidad | Navy",
-        "pdpMetaDescription": "Qué datos personales recoge Navy en el formulario de postulación, con qué finalidad los usa, cuánto tiempo los conserva y cómo ejercer tus derechos."
+        "pdpMetaDescription": "Qué datos personales recoge Navy en el formulario de postulación, con qué finalidad los usa, cuánto tiempo los conserva y cómo ejercer tus derechos.",
+        "homeH1": "Navy: tier tests de Minecraft PvP",
+        "tierlistH1": "Tier list de Minecraft PvP de Navy",
+        "staffH1": "Staff de Navy",
+        "bansH1": "Baneos y sanciones de Navy",
+        "ogImageAlt": "Logo de Navy sobre un paisaje de Minecraft",
+        "organizationDescription": "Navy es una comunidad de Discord de Minecraft PvP que evalúa a jugadores premium y no premium con tier tests en Sword, Netherite, Crystal y Diamond."
     },
     "loader": {
         "loading": "Cargando"

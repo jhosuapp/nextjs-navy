@@ -23,24 +23,30 @@
         "cta": "Go back home"
     },
     "seo": {
-        "bansMetaTitle": "Navy Minecraft PvP Tier List | Rankings, Performance & Cheater Bans",
-        "bansMetaDescription": "Discover the Navy Minecraft PvP tier list. Analyze player performance, rankings, and see which users were banned for cheating in skill-based tests.",
+        "bansMetaTitle": "Navy Bans | Active Tier List Punishments",
+        "bansMetaDescription": "See which players are banned at Navy: the reason, duration and expiry date of every ban, keeping the Minecraft PvP tier list fair.",
         "topTestersMetaTitle": "Navy Top Testers | Monthly and all-time ranking",
         "topTestersMetaDescription": "See which Navy testers have run the most tests this month and of all time. Monthly ranking, podium and community stats.",
         "staffMetaTitle": "Navy Staff | Owners, Admins & Developers",
-        "staffMetaDescription": "Meet the Navy staff team, from owners and administrators to developers. Discover the people behind the server and its community.",
+        "staffMetaDescription": "Meet the Navy staff: owners, admins, moderators and the testers who run Minecraft PvP tier tests and look after the community.",
         "tierlistMetaTitle": "Navy PvP Tier List | Rankings, Points & Top Players",
-        "tierlistMetaDescription": "Explore the Navy PvP tier list, featuring top players, ranking system, and a detailed explanation of how points are earned and calculated.",
-        "homeMetaTitle": "Navy | Discord Server for Minecraft Skill Testing",
-        "homeMetaDescription": "Navy is a Discord server where we evaluate Minecraft players skill levels across different modes, both premium and non-premium, through fair and structured tests.",
+        "tierlistMetaDescription": "Navy's PvP ranking: top players, tiers per mode and how points are calculated, from Novice to Legend (140+ points).",
+        "homeMetaTitle": "Navy | Minecraft PvP Tier Tests on Discord",
+        "homeMetaDescription": "A Discord community that rates your Minecraft PvP skill in Sword, Netherite, Crystal and Diamond through fair tests. Earn your tier, from HT1 to LT5.",
         "404MetaTitle": "404 - Page Not Found | Navy",
         "404MetaDescription": "The page you're looking for doesn't exist or has been moved. Explore Navy or head back home to keep browsing.",
-        "applicationsMetaTitle": "Apply for Helper at Navy | Staff & TierList Form",
+        "applicationsMetaTitle": "Apply to Navy Staff | Helper & Tester",
         "applicationsMetaDescription": "Want to join the Navy Staff? Fill out the Helper application form and prove your knowledge about moderation, hacks and the TierList.",
         "tycMetaTitle": "Terms and Conditions | Navy",
         "tycMetaDescription": "Navy terms of use: what the community is, expected conduct, how Staff and Tester applications work and the rules behind the PvP tier list.",
         "pdpMetaTitle": "Privacy Policy | Navy",
-        "pdpMetaDescription": "What personal data Navy collects through the application form, what it is used for, how long it is kept and how to exercise your rights."
+        "pdpMetaDescription": "What personal data Navy collects through the application form, what it is used for, how long it is kept and how to exercise your rights.",
+        "homeH1": "Navy: Minecraft PvP tier tests",
+        "tierlistH1": "Navy Minecraft PvP tier list",
+        "staffH1": "Navy staff",
+        "bansH1": "Navy bans and punishments",
+        "ogImageAlt": "Navy logo over a Minecraft landscape",
+        "organizationDescription": "Navy is a Minecraft PvP Discord community that rates premium and non-premium players with tier tests in Sword, Netherite, Crystal and Diamond."
     },
     "loader": {
         "loading": "Loading"

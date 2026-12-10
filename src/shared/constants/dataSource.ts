@@ -14,5 +14,3 @@ export const FALLBACK_REVALIDATE_SECONDS = 60;
 
 /** Fuerza el aviso de mantenimiento aunque la base responda (p. ej. antes de una migración). */
 export const FORCE_MAINTENANCE_NOTICE = process.env.NEXT_PUBLIC_MAINTENANCE_NOTICE === "true";
-
-export const DISCORD_URL = "https://discord.gg/navyy";

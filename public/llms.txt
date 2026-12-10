@@ -1,0 +1,42 @@
+# Navy
+
+> Navy es una comunidad de Discord de Minecraft PvP que evalúa a jugadores premium y no premium con tier tests en cuatro modalidades (Sword, Netherite, Crystal y Diamond). navytiers.com publica la tier list, los últimos resultados, el ranking de testers, el staff y los baneos. No es un servidor de juego ni ofrece servicios de pago. Web disponible en español (por defecto), inglés (/en) y portugués (/pt).
+
+## Páginas
+
+- [Inicio](https://navytiers.com/): qué es Navy, últimos resultados altos y bajos, total de tests por modalidad y preguntas frecuentes.
+- [Tier list](https://navytiers.com/tierlist): ranking general por puntos y tiers de cada jugador por modalidad (Sword, Netherite, Crystal, Diamond), con región (EU, NA, SA, AS).
+- [Top Testers](https://navytiers.com/top-testers): testers con más tests realizados, ranking mensual (se reinicia cada mes) e histórico.
+- [Staff](https://navytiers.com/staff-navy): equipo de Navy agrupado por rol (dueños, administradores, moderadores, testers) con su actividad de tests.
+- [Baneos](https://navytiers.com/bans): sanciones activas por trampas o mala conducta en los tests, con motivo, duración y fecha de expiración.
+- [Postulaciones](https://navytiers.com/applications): formulario para unirse al staff como Helper o como Tester.
+- [Términos y condiciones](https://navytiers.com/tyc): normas de la comunidad, de las postulaciones y de la tier list.
+- [Política de privacidad](https://navytiers.com/pdp): qué datos recoge el formulario de postulación y cómo ejercer tus derechos.
+
+## Cómo funcionan los tier tests
+
+- Un jugador pide un test en el Discord de Navy; un tester oficial se enfrenta a él en una modalidad y le asigna un tier del 1 (más alto) al 5 (más bajo), en variante alta (H, high) o baja (L, low): HT1 es el mejor resultado y LT5 el más bajo.
+- Puntos por tier: HT1 70, LT1 50, HT2 40, LT2 30, HT3 20, LT3 10, HT4 7, LT4 5, HT5 2, LT5 1.
+- El puntaje global suma el tier más reciente de cada modalidad y ordena el ranking general.
+
+## Rangos
+
+- Novato (Novice): 0–9 puntos.
+- Aprendiz (Apprentice): 10–24 puntos.
+- Veterano (Veteran): 25–49 puntos.
+- Experto (Expert): 50–99 puntos.
+- Maestro (Master): 100–139 puntos.
+- Leyenda (Legend): 140 o más puntos.
+
+## Comunidad
+
+- [Discord de Navy](https://discord.gg/navyy): donde se piden los tests y se publican las novedades.
+
+## Otros idiomas
+
+- [English](https://navytiers.com/en): home, [tier list](https://navytiers.com/en/tierlist), [top testers](https://navytiers.com/en/top-testers), [staff](https://navytiers.com/en/staff-navy), [bans](https://navytiers.com/en/bans).
+- [Português](https://navytiers.com/pt): início, [tier list](https://navytiers.com/pt/tierlist), [top testers](https://navytiers.com/pt/top-testers), [staff](https://navytiers.com/pt/staff-navy), [banimentos](https://navytiers.com/pt/bans).
+
+## Sitemap
+
+- [sitemap.xml](https://navytiers.com/sitemap.xml)

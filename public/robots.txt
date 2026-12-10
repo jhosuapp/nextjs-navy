@@ -1,10 +1,22 @@
+# Navy · navytiers.com
 User-agent: *
 Allow: /
-
-# Bloquear rutas internas
 Disallow: /api/
-Disallow: /_next/
+Disallow: /admin
 Disallow: /locales/
 
-# Sitemap
+# Buscadores y asistentes de IA: bienvenidos (resumen para LLMs en /llms.txt).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
 Sitemap: https://navytiers.com/sitemap.xml
