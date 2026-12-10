@@ -30,16 +30,12 @@
     @apply w-7 h-7 stroke-purple-200;
 }
 
-.maintenance__eyebrow {
-    @apply mb-1 text-xs font-semibold tracking-[0.2em] uppercase text-amber-200;
-}
-
 .maintenance__title {
-    @apply text-2xl lg:text-3xl font-semibold text-white;
+    @apply text-2xl lg:text-3xl font-semibold text-white text-balance;
 }
 
 .maintenance__text {
-    @apply flex flex-col gap-3 mt-4 text-purple-200 text-opacity-80;
+    @apply flex flex-col gap-3 mt-4 text-purple-200 text-opacity-80 text-balance;
 }
 
 .maintenance__actions {
