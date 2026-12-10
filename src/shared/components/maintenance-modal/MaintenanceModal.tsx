@@ -7,6 +7,7 @@ import { Button } from "@/shared/components/button/Button";
 import { useDialogA11y } from "@/shared/hooks/useDialogA11y";
 import { useDataStatusStore } from "@/shared/stores/dataStatus.store";
 import { useMaintenanceStore } from "@/shared/stores/maintenance.store";
+import { useLoaderStore } from "@/shared/stores/loader.store";
 import { FORCE_MAINTENANCE_NOTICE } from "@/shared/constants/dataSource";
 import { DISCORD_URL } from "@/shared/constants/site";
 import { fadeInMotion } from "@/shared/motion/fadeIn.motion";
@@ -19,7 +20,7 @@ import iconDiscord from "@/config/assets/svg/icon-discord.svg";
 const subscribeNoop = (): (() => void) => () => {};
 
 /**
- * Aviso de mantenimiento: sale una vez por sesión cuando la base de datos no
+ * Aviso de mantenimiento: sale una vez por carga de la página cuando la base de datos no
  * responde (o si se fuerza con `NEXT_PUBLIC_MAINTENANCE_NOTICE`).
  */
 const MaintenanceModal = (): JSX.Element | null => {
@@ -28,9 +29,11 @@ const MaintenanceModal = (): JSX.Element | null => {
     const isFallback = useDataStatusStore(state => state.isFallback);
     const dismissed = useMaintenanceStore(state => state.dismissed);
     const dismiss = useMaintenanceStore(state => state.dismiss);
+    // Espera a que termine el loader y la cortina de entrada antes de mostrarse.
+    const isLoadingDelay = useLoaderStore(state => state.isLoadingDelay);
     const panelRef = useRef<HTMLDivElement>(null);
 
-    const isOpen = isClient && !dismissed && (isFallback || FORCE_MAINTENANCE_NOTICE);
+    const isOpen = isClient && !isLoadingDelay && !dismissed && (isFallback || FORCE_MAINTENANCE_NOTICE);
     const close = useCallback(() => dismiss(), [dismiss]);
 
     useDialogA11y(isOpen, close, panelRef);
@@ -41,7 +44,7 @@ const MaintenanceModal = (): JSX.Element | null => {
     return createPortal(
         <AnimatePresence>
             {isOpen && (
-                <motion.section className={ styles.maintenance } {...fadeInMotion(0.4, 0)}>
+                <motion.section className={ styles.maintenance } {...fadeInMotion(0.6, 0)}>
                     <div className={ styles.maintenance__backdrop } onClick={ close } aria-hidden="true" />
                     <motion.div
                         ref={ panelRef }
@@ -63,7 +66,6 @@ const MaintenanceModal = (): JSX.Element | null => {
                             </svg>
                         </span>
 
-                        <p className={ styles.maintenance__eyebrow }>{ t("maintenance.eyebrow") }</p>
                         <h2 id="maintenance-title" className={ styles.maintenance__title }>{ t("maintenance.title") }</h2>
                         <div id="maintenance-description" className={ styles.maintenance__text }>
                             <p>{ t("maintenance.description") }</p>
@@ -71,7 +73,7 @@ const MaintenanceModal = (): JSX.Element | null => {
                         </div>
 
                         <div className={ styles.maintenance__actions }>
-                            <Button text={ t("maintenance.cta") } style="primary" onClick={ close } />
+                            <Button text={ t("maintenance.cta") } style="secondary" onClick={ close } />
                             <a className={ styles.maintenance__link } href={ DISCORD_URL } target="_blank" rel="noopener noreferrer">
                                 <Image src={ iconDiscord } alt="" width={ 18 } height={ 18 } />
                                 { t("maintenance.discord") }

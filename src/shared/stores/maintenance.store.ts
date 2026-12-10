@@ -1,8 +1,8 @@
 import { create } from "zustand";
-import { createJSONStorage, devtools, persist } from "zustand/middleware";
+import { devtools } from "zustand/middleware";
 
 interface MaintenanceState {
-    /** El visitante ya cerró el aviso de mantenimiento en esta sesión. */
+    /** El visitante ya cerró el aviso en esta carga de la página. */
     dismissed: boolean;
 }
 
@@ -10,19 +10,14 @@ interface Actions {
     dismiss: () => void;
 }
 
-// sessionStorage: el aviso vuelve a salir en una pestaña o sesión nueva.
+// En memoria a propósito: sobrevive a la navegación entre páginas (el store vive
+// en el cliente) pero se reinicia al recargar, así que el aviso sale una vez por carga.
 export const useMaintenanceStore = create<MaintenanceState & Actions>()(
-    persist(
-        devtools(
-            (set) => ({
-                dismissed: false,
-                dismiss: () => set({ dismissed: true }, false, "dismiss"),
-            }),
-            { name: "maintenance-store" }
-        ),
-        {
-            name: "maintenance-notice",
-            storage: createJSONStorage(() => sessionStorage),
-        }
+    devtools(
+        (set) => ({
+            dismissed: false,
+            dismiss: () => set({ dismissed: true }, false, "dismiss"),
+        }),
+        { name: "maintenance-store" }
     )
 );

@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useInView, useSpring, useTransform, useScroll } from 'framer-motion';
 import { ChipModalities, PropsChipModalities } from '@/shared/components/chip-modalities/ChipModalities';
 import { useMediaQuery } from '@/shared/hooks/useMediaquery';
@@ -36,19 +36,17 @@ const AnimatedCounter = ({ value, label, suffix = '', index, modalitie, modaliti
         stiffness: 100
     });
     
+    // Se pinta el MotionValue directamente: framer-motion actualiza el texto sin
+    // pasar por el estado de React (copiarlo a useState provocaba un bucle de renders).
     const rounded = useTransform(motionValue, latest => Math.round(latest));
-    const [displayValue, setDisplayValue] = useState(0);
     
     useEffect(() => {
         if (isInView && !hasAnimatedRef.current) {
-            motionValue.set(value);
+            // Una modalidad sin tests llega como undefined: animar hacia NaN rompe el contador.
+            motionValue.set(Number.isFinite(value) ? value : 0);
             hasAnimatedRef.current = true;
         }
     }, [isInView, value, motionValue]);
-    
-    useEffect(() => {
-        return rounded.on('change', latest => setDisplayValue(latest));
-    }, [rounded]);
     
     return (
         <motion.div
@@ -79,7 +77,7 @@ const AnimatedCounter = ({ value, label, suffix = '', index, modalitie, modaliti
                     <ChipModalities modalitie={ modalitie } modalitieImage={ modalitieImage } isButton />
                 </div>
                 <div className={ styles.counter__text }>
-                    {displayValue}{suffix}
+                    <motion.span>{rounded}</motion.span>{suffix}
                 </div>
                 <motion.div
                     initial={{ opacity: 0, y: 10 }}
