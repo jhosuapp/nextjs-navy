@@ -11,7 +11,9 @@
     },
     "results": {
         "latestHigh": "ÚLTIMOS RESULTADOS ALTOS * ÚLTIMOS RESULTADOS ALTOS * ÚLTIMOS RESULTADOS ALTOS * ÚLTIMOS RESULTADOS ALTOS * ÚLTIMOS RESULTADOS ALTOS * ÚLTIMOS RESULTADOS ALTOS *",
-        "latestLow": "ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS *"
+        "latestLow": "ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS * ÚLTIMOS RESULTADOS BAJOS *",
+        "empty": "Aún no hay resultados recientes",
+        "emptyDescription": "Cuando se registren nuevos tests aparecerán aquí."
     },
     "resume": {
         "crystalTests": "Pruebas en Crystal",

@@ -51,7 +51,8 @@
         "points": "Points",
         "region": "Region",
         "searching": "Searching user...",
-        "error": "Error, player not found"
+        "error": "Error, player not found",
+        "loadError": "We couldn't load the player's profile. Please try again."
     },
     "switchs": {
         "lightMode": "Light mode",
@@ -103,5 +104,18 @@
         "errors": {
             "emptyField": "The field cannot be empty."
         }
+    },
+    "sampleData": {
+        "label": "Sample data",
+        "tooltip": "The database is unavailable right now: what you see is sample data, not real results."
+    },
+    "maintenance": {
+        "eyebrow": "Maintenance",
+        "title": "We're working on improvements",
+        "description": "We're building a new server for Navy and will be back very soon.",
+        "note": "In the meantime you can explore the site: the rankings, staff and bans you'll see are sample data.",
+        "cta": "Explore the site",
+        "discord": "Updates on Discord",
+        "close": "Close notice"
     }
 }

@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Container } from "@/shared/components/container/Container";
+import { SampleDataBadge } from "@/shared/components/sample-data-badge/SampleDataBadge";
 import { fadeInMotion } from "@/shared/motion/fadeIn.motion";
 import { fadeUpMotion } from "@/shared/motion/fadeUp.motion";
 import { PeriodFilters, Podium, RankingList, SummaryStats } from "../components";
@@ -19,6 +20,7 @@ const TopTestersView = ({ data }: Props): JSX.Element => {
 
     return (
         <Container className="!mt-5 lg:!mt-10" isFirst isLast {...fadeUpMotion(0.7, 0.13)}>
+            <SampleDataBadge />
             <header className={ styles.topTesters__header }>
                 <div>
                     <p className={ styles.topTesters__eyebrow }>{ periodLabel }</p>

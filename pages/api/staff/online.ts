@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { prisma } from "@/config/lib/prisma";
 import { withRateLimit } from "@/config/lib/rateLimit";
+import { setDataSource, withDbFallback } from "@/config/lib/dbFallback";
 import type { OnlineStaffResponse } from "@/features/staff/interfaces";
 
 /**
@@ -13,19 +14,23 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
         return res.status(405).json({ message: "Method Not Allowed" });
     }
 
-    try {
-        // `online_staff` está @@ignore en Prisma (no tiene clave primaria).
-        const rows = await prisma.$queryRaw<Array<{ discord_id: string }>>`
-            SELECT DISTINCT discord_id FROM online_staff
-        `;
+    // Con la base caída no hay nadie "en línea": se devuelve la lista vacía.
+    const { data: ids, isFallback } = await withDbFallback(
+        "api/staff/online",
+        async () => {
+            // `online_staff` está @@ignore en Prisma (no tiene clave primaria).
+            const rows = await prisma.$queryRaw<Array<{ discord_id: string }>>`
+                SELECT DISTINCT discord_id FROM online_staff
+            `;
+            return rows.map((row) => row.discord_id);
+        },
+        () => []
+    );
 
-        const body: OnlineStaffResponse = { ids: rows.map((row) => row.discord_id) };
-        res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=30");
-        return res.status(200).json(body);
-    } catch (error) {
-        console.error("[api/staff/online] GET failed:", error);
-        return res.status(500).json({ message: "Error fetching online staff" });
-    }
+    const body: OnlineStaffResponse = { ids };
+    if (!isFallback) res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=30");
+    setDataSource(res, isFallback);
+    return res.status(200).json(body);
 }
 
 export default withRateLimit(handler);

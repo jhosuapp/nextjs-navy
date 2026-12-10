@@ -42,6 +42,13 @@
         "modalitieLoader": "Cargando jugadores",
         "ctaLoader": "Cargando...",
         "notFoundPlayersByModalitie": "Todavía no hay jugadores de esta tier.",
-        "totalUsers": "Hay {{ usersNumber }} usuarios en total"
+        "totalUsers": "Hay {{ usersNumber }} usuarios en total",
+        "errorTitle": "No pudimos cargar la tierlist",
+        "errorDescription": "Puede ser un problema temporal. Inténtalo de nuevo en unos segundos.",
+        "retry": "Reintentar",
+        "emptyOverall": "Todavía no hay jugadores en la tierlist",
+        "emptyOverallDescription": "Cuando se registren los primeros tests verás aquí el ranking.",
+        "emptyModalitie": "Todavía no hay jugadores en esta modalidad",
+        "emptyModalitieDescription": "Prueba con otra modalidad o vuelve más tarde."
     }
 }

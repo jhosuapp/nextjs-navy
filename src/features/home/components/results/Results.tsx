@@ -4,6 +4,7 @@ import { TestEntry } from "../../interfaces";
 import { CardResults } from '../card-results/CardResults';
 import { WrapperCarousel } from '../wrapper-carousel/WrapperCarousel';
 import { ITranslations } from '@/shared/interfaces/globals';
+import { EmptyState } from "@/shared/components/empty-state/EmptyState";
 
 type Props = {
     hTests: TestEntry[]
@@ -12,6 +13,9 @@ type Props = {
 }
 
 const Results = ({ hTests, lTests, t }:Props):JSX.Element => {
+    if (!hTests?.length && !lTests?.length) {
+        return <EmptyState title={ t('results.empty') } description={ t('results.emptyDescription') } />;
+    }
 
     return (
         <>

@@ -11,7 +11,9 @@
     },
     "results": {
         "latestHigh": "LATEST HIGH RESULTS * LATEST HIGH RESULTS * LATEST HIGH RESULTS * LATEST HIGH RESULTS * LATEST HIGH RESULTS * LATEST HIGH RESULTS * ",
-        "latestLow": "LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS *"
+        "latestLow": "LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS * LATEST LOW RESULTS *",
+        "empty": "No recent results yet",
+        "emptyDescription": "New tests will show up here as soon as they're recorded."
     },
     "resume": {
         "crystalTests": "Crystal Tests",

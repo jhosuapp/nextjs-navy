@@ -35,5 +35,9 @@
         "player": "Música de {{nick}} no Spotify",
         "fallback": "Seu navegador não deixou tocar aqui: dê play no Spotify.",
         "dismiss": "Fechar"
+    },
+    "empty": {
+        "title": "Não há membros da staff para mostrar",
+        "description": "Tente novamente em alguns minutos."
     }
 }

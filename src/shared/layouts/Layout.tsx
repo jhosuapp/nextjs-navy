@@ -1,9 +1,10 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
 import Head from "next/head";
 import dynamic from "next/dynamic";
 import { roboto } from "@/config/typography";
 import { Footer, Header } from "@/shared/layouts";
 import { useUserInteraction } from "@/shared/hooks/useUserInteraction";
+import { useDataStatusStore } from "@/shared/stores/dataStatus.store";
 
 const ChatBotView = dynamic(() => import('@/features/chat-bot/views/ChatBot.view').then(mod => mod.ChatBotView), { ssr: false } );
 const FloatingDots = dynamic(() => import('@/shared/components/floating-dots/FloatingDots').then(mod => mod.FloatingDots), { ssr: false });
@@ -20,6 +21,8 @@ type Props = {
   linkPage: string;
   enableBot?: boolean;
   hasNoIndex?: boolean;
+  /** La página se generó con datos de ejemplo porque la base no respondió. */
+  isFallback?: boolean;
 };
 
 
@@ -33,8 +36,15 @@ const Layout = ({
     linkPage,
     enableBot = true,
     hasNoIndex = false,
+    isFallback,
 }: Props) => {
     const shouldLoadChat = useUserInteraction();
+    const setFallback = useDataStatusStore(state => state.setFallback);
+
+    // Solo las páginas con datos de la base informan su origen; el resto no lo toca.
+    useEffect(() => {
+        if (isFallback !== undefined) setFallback(isFallback);
+    }, [isFallback, setFallback]);
 
     return (
         <>

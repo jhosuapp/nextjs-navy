@@ -1,10 +1,12 @@
 import type { JSX } from "react";
 import { motion } from 'framer-motion';
 import { Container } from "@/shared/components/container/Container"
+import { SampleDataBadge } from "@/shared/components/sample-data-badge/SampleDataBadge";
 import { CardWrappersecondary } from "@/shared/components/card-wrapper-secondary/CardWrapperSecondary"
 import { Button } from "@/shared/components/button/Button"
 import { NotFound } from "@/shared/components/not-found/NotFound"
 import { Feedback } from "@/shared/components/feedback/Feedback"
+import { EmptyState } from "@/shared/components/empty-state/EmptyState";
 import { CardBan } from "../components/card-ban/CardBan"
 import { fadeInMotion } from "@/shared/motion/fadeIn.motion";
 import { useBansController } from '../hooks';
@@ -27,6 +29,7 @@ const BansView = ({ bans }: Props): JSX.Element => {
 
     return (
         <Container className="!mt-5 lg:!mt-10" isFirst isLast>
+            <SampleDataBadge />
             <CardWrappersecondary
                 title={ t('hero.active') }
                 placeholder={ t('hero.search') }
@@ -40,6 +43,9 @@ const BansView = ({ bans }: Props): JSX.Element => {
                 )}
                 {value && !activeBans.length && (
                     <Feedback texFeedback={ t('search.resultsNotFound') } />
+                )}
+                {!value && !activeBans.length && (
+                    <EmptyState title={ t('empty.title') } description={ t('empty.description') } className="col-span-full" />
                 )}
                 {activeBansPaginated.visibleItems.map((data, index) => (
                     <motion.div

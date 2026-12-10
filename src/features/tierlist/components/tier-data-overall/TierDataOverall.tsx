@@ -5,6 +5,7 @@ import { TierDataOverallItem } from './TierDataOverallItem';
 import { useTierlistOverall } from '../../hooks';
 import { Button } from '@/shared/components/button/Button';
 import { LoaderSecondary } from '@/shared/components/loader/LoaderSecondary';
+import { EmptyState } from "@/shared/components/empty-state/EmptyState";
 import { getCombatTitleByPoints } from '../../helpers/getCombatTitlePointsHelper';
 import { anchorScroll } from '@/shared/helpers';
 import { useLenisStore } from '@/shared/stores/lenis.store';
@@ -41,6 +42,18 @@ const TierDataOverall = ({ t }:Props):JSX.Element => {
             <AnimatePresence mode='wait'>   
                 {tierlist.isLoading ? (
                     <LoaderSecondary textLoader={ t('feedback.overallLoader') } key={`${tierlist.isLoading}-loader`} />
+                ) : tierlist.isError ? (
+                    <EmptyState
+                        key="overall-error"
+                        variant="error"
+                        title={ t('feedback.errorTitle') }
+                        description={ t('feedback.errorDescription') }
+                        actionText={ t('feedback.retry') }
+                        onAction={ () => tierlist.refetch() }
+                        isActionLoading={ tierlist.isRefetching }
+                    />
+                ) : !data.length ? (
+                    <EmptyState key="overall-empty" title={ t('feedback.emptyOverall') } description={ t('feedback.emptyOverallDescription') } />
                 ) : (
                     <>
                         {data.map((item, index)=>{
@@ -63,13 +76,15 @@ const TierDataOverall = ({ t }:Props):JSX.Element => {
                                 />
                             )
                         })}
-                        <div className={ styles.tierDataOverallInfoButton }>
-                            <Button 
-                                onClick={ ()=> { tierlist.fetchNextPage(), anchorScroll(lenis) } }
-                                disabled={ tierlist.isFetchingNextPage }
-                                text={ tierlist.isFetchingNextPage ? t('feedback.ctaLoader') : t('cta')} style={'secondary' } 
-                            />
-                        </div>
+                        {tierlist.hasNextPage && (
+                            <div className={ styles.tierDataOverallInfoButton }>
+                                <Button 
+                                    onClick={ ()=> { tierlist.fetchNextPage(), anchorScroll(lenis) } }
+                                    disabled={ tierlist.isFetchingNextPage }
+                                    text={ tierlist.isFetchingNextPage ? t('feedback.ctaLoader') : t('cta')} style={'secondary' } 
+                                />
+                            </div>
+                        )}
                     </>
                 )}
             </AnimatePresence>

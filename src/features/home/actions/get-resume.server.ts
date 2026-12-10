@@ -1,9 +1,10 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/config/lib/prisma";
 import { visibleTiersSql } from "@/config/lib/adminOverrides";
+import { withDbFallback } from "@/config/lib/dbFallback";
+import { FALLBACK_REVALIDATE_SECONDS } from "@/shared/constants/dataSource";
+import { getDummyResume } from "@/shared/fallback/home.dummy";
 import { TestEntry, TierlistResumeResponse } from "../interfaces";
-
-const EMPTY: TierlistResumeResponse = { latest_h_tests: [], latest_l_tests: [], total_tests: {} };
 
 // Precisión de segundo en `tiers.date`: se desempata por `id` para que el orden sea determinista.
 const HIGH_TIERS = ['H1', '1H', 'H2', '2H', 'H3', '3H', 'H4', '4H', 'H5', '5H'];
@@ -75,13 +76,10 @@ export async function getResumeData(): Promise<TierlistResumeResponse> {
 
 /**
  * Wrapper para `getStaticProps`: nunca lanza, para que el build de CI funcione
- * sin `DATABASE_URL`. El cliente revalida esta misma data vía React Query.
+ * sin `DATABASE_URL`. Con la base caída sirve datos de ejemplo (`isFallback`).
+ * El cliente revalida esta misma data vía React Query.
  */
-export async function fetchResumeData(): Promise<{ data: TierlistResumeResponse; revalidate: number }> {
-    try {
-        return { data: await getResumeData(), revalidate: 300 };
-    } catch (error) {
-        console.error('[home/get-resume] fetchResumeData failed:', error);
-        return { data: EMPTY, revalidate: 1 };
-    }
+export async function fetchResumeData(): Promise<{ data: TierlistResumeResponse; revalidate: number; isFallback: boolean }> {
+    const { data, isFallback } = await withDbFallback('home/get-resume', getResumeData, () => getDummyResume());
+    return { data, isFallback, revalidate: isFallback ? FALLBACK_REVALIDATE_SECONDS : 300 };
 }
