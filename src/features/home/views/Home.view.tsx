@@ -1,7 +1,6 @@
 import type { JSX } from "react";
 import dynamic from "next/dynamic";
 import { Container } from "@/shared/components/container/Container";
-import { SampleDataBadge } from "@/shared/components/sample-data-badge/SampleDataBadge";
 import { Hero } from "../components/hero/Hero";
 import { Results } from "../components/results/Results";
 import { TotalTests } from "../components/totalt-tests/TotalTests";
@@ -35,7 +34,6 @@ const HomeView = ({ resume: initialResume }: Props): JSX.Element => {
                 />
             </Container>
             <Container className="!mt-10 lg:!mt-32">
-                <SampleDataBadge />
                 <Results
                     lTests={ resume.latest_l_tests }
                     hTests={ resume.latest_h_tests }
